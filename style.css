@@ -1,0 +1,134 @@
+body {
+    background-color: #eaf4f4;
+    font-family: Tahoma;
+    text-align: center;
+    direction: rtl;
+}
+
+h1 {
+    color: #087e8b;
+    margin-top: 100px;
+}
+
+p {
+    color: #444;
+    font-size: 20px;
+}
+header {
+    background-color: #087e8b;
+    color: white;
+    padding: 30px;
+}
+
+nav {
+    background-color: #064b50;
+    padding: 18px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    font-size: 16px;
+}
+
+nav a:hover {
+    color: #ffd166;
+}
+
+section {
+    padding: 40px;
+    margin: 20px;
+    background-color: white;
+    border-radius: 10px;
+}
+
+.place {
+    background-color: #eaf4f4;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 10px;
+    text-align: right;
+}
+
+.place h3 {
+    color: #087e8b;
+}
+
+.place img {
+    width: 300px;
+    max-width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    margin: 15px auto;
+}
+html {
+    scroll-behavior: smooth;
+}
+
+header {
+    padding: 60px 20px;
+}
+
+header h1 {
+    color: white;
+    margin-top: 0;
+    font-size: 36px;
+}
+
+header p {
+    color: white;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    display: inline-block;
+    padding: 8px;
+}
+
+section {
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+section h2 {
+    color: #087e8b;
+}#gallery img {
+    width: 350px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 15px;
+    display: inline-block;
+}
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+    url("images/giyan.jpg");
+
+    background-size: cover;
+    background-position: center;
+    height: 400px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+}
+
+.hero h2 {
+    color: white;
+    font-size: 32px;
+}
+
+.hero p {
+    color: white;
+    font-size: 20px;
+}
