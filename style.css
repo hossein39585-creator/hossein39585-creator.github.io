@@ -1,134 +1,3308 @@
-body {
-    background-color: #eaf4f4;
-    font-family: Tahoma;
-    text-align: center;
-    direction: rtl;
+
+/* =====================================================
+   NAHAVAND TOURISM
+   MAIN STYLESHEET
+   Version 2.0
+   ===================================================== */
+
+
+/* =====================================================
+   1. ROOT VARIABLES
+   ===================================================== */
+
+:root {
+
+    --primary: #173d32;
+    --primary-dark: #102d25;
+    --primary-light: #285c4b;
+
+    --secondary: #c49a50;
+    --secondary-light: #e0bd7c;
+
+    --background: #f8f7f2;
+    --surface: #ffffff;
+    --surface-soft: #f0efe8;
+
+    --text: #26352f;
+    --text-light: #6d7771;
+
+    --border: #e5e4dc;
+
+    --success: #38845f;
+    --danger: #b84c4c;
+
+    --shadow-sm: 0 5px 15px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 12px 35px rgba(0, 0, 0, 0.09);
+    --shadow-lg: 0 20px 55px rgba(0, 0, 0, 0.15);
+
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 25px;
+    --radius-xl: 35px;
+
+    --transition: 0.3s ease;
+
+    --container: 1200px;
+
 }
 
-h1 {
-    color: #087e8b;
-    margin-top: 100px;
+
+/* =====================================================
+   2. RESET
+   ===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-p {
-    color: #444;
-    font-size: 20px;
-}
-header {
-    background-color: #087e8b;
-    color: white;
-    padding: 30px;
-}
-
-nav {
-    background-color: #064b50;
-    padding: 18px;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    margin: 15px;
-    font-size: 16px;
-}
-
-nav a:hover {
-    color: #ffd166;
-}
-
-section {
-    padding: 40px;
-    margin: 20px;
-    background-color: white;
-    border-radius: 10px;
-}
-
-.place {
-    background-color: #eaf4f4;
-    padding: 20px;
-    margin: 15px 0;
-    border-radius: 10px;
-    text-align: right;
-}
-
-.place h3 {
-    color: #087e8b;
-}
-
-.place img {
-    width: 300px;
-    max-width: 100%;
-    height: 200px;
-    object-fit: cover;
-    border-radius: 12px;
-    display: block;
-    margin: 15px auto;
-}
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
 
-header {
-    padding: 60px 20px;
+body {
+
+    font-family: Tahoma, Arial, sans-serif;
+
+    background: var(--background);
+
+    color: var(--text);
+
+    line-height: 1.9;
+
+    overflow-x: hidden;
+
 }
 
-header h1 {
+body.modal-open {
+    overflow: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+ul {
+    padding-right: 22px;
+}
+
+::selection {
+    background: var(--secondary);
     color: white;
-    margin-top: 0;
-    font-size: 36px;
 }
 
-header p {
-    color: white;
+
+/* =====================================================
+   3. GLOBAL CONTAINER
+   ===================================================== */
+
+.container {
+
+    width: min(
+        var(--container),
+        calc(100% - 40px)
+    );
+
+    margin-inline: auto;
+
 }
 
-nav {
-    position: sticky;
+.section-padding {
+    padding: 100px 0;
+}
+
+
+/* =====================================================
+   4. SECTION HEADINGS
+   ===================================================== */
+
+.section-heading {
+
+    text-align: center;
+
+    max-width: 750px;
+
+    margin: 0 auto 55px;
+
+}
+
+.section-kicker {
+
+    display: inline-block;
+
+    color: var(--secondary);
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    margin-bottom: 12px;
+
+    letter-spacing: 0.3px;
+
+}
+
+.section-heading h2 {
+
+    font-size: clamp(25px, 3vw, 38px);
+
+    color: var(--primary);
+
+    font-weight: 800;
+
+    line-height: 1.6;
+
+}
+
+.section-heading p {
+
+    color: var(--text-light);
+
+    margin-top: 12px;
+
+    font-size: 14px;
+
+}
+
+.heading-line {
+
+    width: 65px;
+
+    height: 4px;
+
+    border-radius: 10px;
+
+    background: var(--secondary);
+
+    margin: 20px auto 0;
+
+}
+
+
+/* =====================================================
+   5. HEADER
+   ===================================================== */
+
+.site-header {
+
+    position: fixed;
+
     top: 0;
-    z-index: 100;
+    right: 0;
+    left: 0;
+
+    z-index: 1000;
+
+    background: rgba(255, 255, 255, 0.96);
+
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+
+    transition: var(--transition);
+
 }
 
-nav a {
-    display: inline-block;
-    padding: 8px;
+.site-header.scrolled {
+
+    box-shadow: var(--shadow-md);
+
 }
 
-section {
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
-}
+.header-container {
 
-section h2 {
-    color: #087e8b;
-}#gallery img {
-    width: 350px;
-    height: 250px;
-    object-fit: cover;
-    border-radius: 12px;
-    margin: 15px;
-    display: inline-block;
-}
-.hero {
-    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
-    url("images/giyan.jpg");
-
-    background-size: cover;
-    background-position: center;
-    height: 400px;
+    min-height: 82px;
 
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+
     align-items: center;
 
-    color: white;
+    justify-content: space-between;
+
+    gap: 25px;
+
 }
 
-.hero h2 {
-    color: white;
-    font-size: 32px;
+
+/* BRAND */
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    flex-shrink: 0;
+
 }
 
-.hero p {
+.brand-logo {
+
+    width: 45px;
+    height: 45px;
+
+    display: grid;
+
+    place-items: center;
+
+    background: var(--primary);
+
     color: white;
+
+    border-radius: 13px;
+
+    font-size: 25px;
+
+    font-weight: bold;
+
+    border: 2px solid var(--secondary);
+
+}
+
+.brand-text {
+
+    display: flex;
+
+    flex-direction: column;
+
+    line-height: 1.5;
+
+}
+
+.brand-text strong {
+
+    color: var(--primary);
+
+    font-size: 17px;
+
+}
+
+.brand-text span {
+
+    color: var(--text-light);
+
+    font-size: 10px;
+
+    direction: ltr;
+
+    text-align: right;
+
+}
+
+
+/* NAVIGATION */
+
+.main-nav {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 30px;
+
+}
+
+.main-nav a {
+
+    position: relative;
+
+    color: var(--text);
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    padding: 10px 0;
+
+    transition: var(--transition);
+
+}
+
+.main-nav a::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+
+    right: 0;
+
+    width: 0;
+
+    height: 2px;
+
+    background: var(--secondary);
+
+    transition: var(--transition);
+
+}
+
+.main-nav a:hover {
+
+    color: var(--secondary);
+
+}
+
+.main-nav a:hover::after {
+
+    width: 100%;
+
+}
+
+
+/* HEADER SEARCH */
+
+.header-search {
+
+    width: 42px;
+    height: 42px;
+
+    border: none;
+
+    background: var(--surface-soft);
+
+    color: var(--primary);
+
+    border-radius: 50%;
+
+    font-size: 27px;
+
+    transition: var(--transition);
+
+}
+
+.header-search:hover {
+
+    background: var(--primary);
+
+    color: white;
+
+}
+
+.menu-toggle {
+
+    display: none;
+
+    border: none;
+
+    background: transparent;
+
+    font-size: 27px;
+
+    color: var(--primary);
+
+}
+
+
+/* =====================================================
+   6. HERO
+   ===================================================== */
+
+.hero {
+
+    min-height: 720px;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(10, 30, 24, 0.25),
+            rgba(10, 30, 24, 0.85)
+        ),
+
+        url("images/nahavand-hero.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    color: white;
+
+    margin-top: 82px;
+
+}
+
+.hero-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        linear-gradient(
+            0deg,
+            rgba(10, 30, 24, 0.55),
+            transparent 60%
+        );
+
+}
+
+.hero-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    padding-top: 50px;
+
+    max-width: 1200px;
+
+}
+
+.hero-eyebrow {
+
+    display: inline-block;
+
+    color: var(--secondary-light);
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    margin-bottom: 20px;
+
+}
+
+.hero h1 {
+
+    font-size: clamp(35px, 5vw, 65px);
+
+    font-weight: 900;
+
+    line-height: 1.5;
+
+    max-width: 850px;
+
+    margin-bottom: 22px;
+
+}
+
+.hero h1 span {
+
+    display: block;
+
+    color: var(--secondary-light);
+
+}
+
+.hero-content > p {
+
+    max-width: 650px;
+
+    color: rgba(255, 255, 255, 0.9);
+
+    font-size: 16px;
+
+    line-height: 2.3;
+
+    margin-bottom: 32px;
+
+}
+
+.hero-actions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+}
+
+.hero-bottom-text {
+
+    margin-top: 85px;
+
+    color: rgba(255, 255, 255, 0.8);
+
+    font-size: 12px;
+
+}
+
+
+/* =====================================================
+   7. BUTTONS
+   ===================================================== */
+
+.btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 48px;
+
+    padding: 11px 25px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    border: 1px solid transparent;
+
+    transition: var(--transition);
+
+}
+
+.btn-primary {
+
+    background: var(--secondary);
+
+    color: #fff;
+
+}
+
+.btn-primary:hover {
+
+    background: #a97f39;
+
+    transform: translateY(-3px);
+
+    box-shadow: var(--shadow-md);
+
+}
+
+.btn-outline {
+
+    border-color: rgba(255, 255, 255, 0.6);
+
+    color: white;
+
+    background: rgba(255, 255, 255, 0.05);
+
+}
+
+.btn-outline:hover {
+
+    background: white;
+
+    color: var(--primary);
+
+}
+
+
+/* =====================================================
+   8. INTRODUCTION
+   ===================================================== */
+
+.intro-section {
+
+    background: var(--surface);
+
+}
+
+.intro-content {
+
+    display: grid;
+
+    grid-template-columns: 1.1fr 0.9fr;
+
+    gap: 55px;
+
+    align-items: center;
+
+}
+
+.intro-text p {
+
+    font-size: 15px;
+
+    color: var(--text-light);
+
+    margin-bottom: 20px;
+
+    text-align: justify;
+
+}
+
+.intro-image {
+
+    min-height: 380px;
+
+    border-radius: var(--radius-xl);
+
+    background:
+
+        linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.65),
+            transparent 60%
+        ),
+
+        url("images/nahavand-landscape.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+    position: relative;
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow-md);
+
+}
+
+.intro-image-caption {
+
+    position: absolute;
+
+    bottom: 30px;
+
+    right: 30px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    color: white;
+
+}
+
+.intro-image-caption span {
+
+    color: var(--secondary-light);
+
+    font-size: 13px;
+
+}
+
+.intro-image-caption strong {
+
+    font-size: 22px;
+
+}
+
+
+/* =====================================================
+   9. CATEGORY CARDS
+   ===================================================== */
+
+.category-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+
+}
+
+.category-card {
+
+    position: relative;
+
+    min-height: 250px;
+
+    border-radius: var(--radius-lg);
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow-sm);
+
+    background: var(--primary);
+
+}
+
+.category-image {
+
+    position: absolute;
+
+    inset: 0;
+
+    background-size: cover;
+
+    background-position: center;
+
+    transition: transform 0.7s ease;
+
+}
+
+.category-card:hover .category-image {
+
+    transform: scale(1.09);
+
+}
+
+.category-image::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+        0deg,
+        rgba(10, 30, 24, 0.9),
+        rgba(10, 30, 24, 0.03)
+    );
+
+}
+
+
+/* CATEGORY BACKGROUNDS */
+
+.category-nature {
+
+    background-image: url("images/category-nature.jpg");
+
+}
+
+.category-historical {
+
+    background-image: url("images/category-historical.jpg");
+
+}
+
+.category-ancient {
+
+    background-image: url("images/category-ancient.jpg");
+
+}
+
+.category-religious {
+
+    background-image: url("images/category-religious.jpg");
+
+}
+
+.category-villages {
+
+    background-image: url("images/category-villages.jpg");
+
+}
+
+.category-bam {
+
+    background-image: url("images/nahavand-landscape.jpg");
+
+}
+
+
+.category-info {
+
+    position: absolute;
+
+    right: 22px;
+
+    bottom: 22px;
+
+    z-index: 2;
+
+    color: white;
+
+}
+
+.category-info h3 {
+
+    font-size: 19px;
+
+    margin-bottom: 5px;
+
+}
+
+.category-info span {
+
+    font-size: 11px;
+
+    color: rgba(255, 255, 255, 0.8);
+
+}
+
+
+/* =====================================================
+   10. PLACE CARDS
+   ===================================================== */
+
+.place-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 28px;
+
+}
+
+.place-card {
+
+    background: var(--surface);
+
+    border-radius: var(--radius-lg);
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow-sm);
+
+    transition: var(--transition);
+
+    border: 1px solid var(--border);
+
+}
+
+.place-card:hover {
+
+    transform: translateY(-8px);
+
+    box-shadow: var(--shadow-md);
+
+}
+
+.place-image {
+
+    height: 245px;
+
+    position: relative;
+
+    background-color: #d9e4dc;
+
+    background-size: cover;
+
+    background-position: center;
+
+    overflow: hidden;
+
+}
+
+.place-image::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.28),
+        transparent 55%
+    );
+
+}
+
+.place-tag {
+
+    position: absolute;
+
+    right: 17px;
+
+    top: 17px;
+
+    z-index: 2;
+
+    background: var(--secondary);
+
+    color: white;
+
+    padding: 5px 12px;
+
+    border-radius: 30px;
+
+    font-size: 10px;
+
+}
+
+.place-content {
+
+    padding: 24px;
+
+}
+
+.place-content h3 {
+
+    font-size: 18px;
+
+    color: var(--primary);
+
+    margin-bottom: 12px;
+
+}
+
+.place-content p {
+
+    color: var(--text-light);
+
+    font-size: 13px;
+
+    line-height: 2.2;
+
+    min-height: 85px;
+
+}
+
+.text-link {
+
+    display: inline-flex;
+
+    margin-top: 20px;
+
+    color: var(--secondary);
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    align-items: center;
+
+    gap: 8px;
+
+}
+
+.text-link::after {
+
+    content: "←";
+
+    transition: transform var(--transition);
+
+}
+
+.text-link:hover::after {
+
+    transform: translateX(-5px);
+
+}
+
+
+/* =====================================================
+   11. NATURE IMAGES
+   ===================================================== */
+
+.sarab-giyan-image {
+
+    background-image: url("images/sarab-giyan.jpg");
+
+}
+
+.sarab-gamasiyab-image {
+
+    background-image: url("images/sarab-gamasiyab.jpg");
+
+}
+
+.green-mountain-image {
+
+    background-image: url("images/green-mountain.jpg");
+
+}
+
+.giyan-forest-image {
+
+    background-image: url("images/giyan-forest.jpg");
+
+}
+
+.sarab-giyan-road-image {
+
+    background-image: url("images/sarab-giyan-road.jpg");
+
+}
+
+
+/* =====================================================
+   12. BAM NAHAVAND
+   ===================================================== */
+
+.bam-section {
+
+    background: var(--primary);
+
+    color: white;
+
+}
+
+.bam-content {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 55px;
+
+    align-items: center;
+
+}
+
+.bam-image {
+
+    min-height: 380px;
+
+    border-radius: var(--radius-xl);
+
+    background:
+
+        linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.12),
+            transparent
+        ),
+
+        url("images/nahavand-landscape.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+}
+
+.bam-text h2 {
+
+    font-size: 36px;
+
+    margin-bottom: 20px;
+
+}
+
+.bam-text p {
+
+    color: rgba(255, 255, 255, 0.8);
+
+    font-size: 14px;
+
+    line-height: 2.5;
+
+    margin-bottom: 30px;
+
+}
+
+
+/* =====================================================
+   13. HISTORICAL IMAGES
+   ===================================================== */
+
+.haj-agha-torab-image {
+
+    background-image: url("images/haj-agha-torab-bath.jpg");
+
+}
+
+.old-bazaar-image {
+
+    background-image: url("images/nahavand-old-bazaar.jpg");
+
+}
+
+.sarsam-gabri-image {
+
+    background-image: url("images/sarsam-gabri.jpg");
+
+}
+
+.ancient-site-image {
+
+    background-image: url("images/category-ancient.jpg");
+
+}
+
+.religious-image {
+
+    background-image: url("images/category-religious.jpg");
+
+}
+
+
+/* =====================================================
+   14. VILLAGE IMAGES
+   ===================================================== */
+
+.farsaban-image {
+
+    background-image: url("images/farsaban-village.jpg");
+
+}
+
+.giyan-village-image {
+
+    background-image: url("images/giyan-village.jpg");
+
+}
+
+.dehful-image {
+
+    background-image: url("images/dehful-village.jpg");
+
+}
+
+
+/* =====================================================
+   15. LOCAL LIFE
+   ===================================================== */
+
+.local-life-section {
+
+    background: var(--surface-soft);
+
+}
+
+.local-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 22px;
+
+}
+
+.local-card {
+
+    background: white;
+
+    border-radius: var(--radius-md);
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow-sm);
+
+    transition: var(--transition);
+
+}
+
+.local-card:hover {
+
+    transform: translateY(-6px);
+
+    box-shadow: var(--shadow-md);
+
+}
+
+.local-image {
+
+    height: 210px;
+
+    background-size: cover;
+
+    background-position: center;
+
+}
+
+.halva-image {
+
+    background-image: url("images/halva-gerdooee.jpg");
+
+}
+
+.ash-image {
+
+    background-image: url("images/nahavand-ash.jpg");
+
+}
+
+.handicrafts-image {
+
+    background-image: url("images/nahavand-handicrafts.jpg");
+
+}
+
+.carpet-image {
+
+    background-image: url("images/nahavand-carpet.jpg");
+
+}
+
+.local-content {
+
+    padding: 20px;
+
+}
+
+.local-label {
+
+    color: var(--secondary);
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+}
+
+.local-content h3 {
+
+    color: var(--primary);
+
+    font-size: 16px;
+
+    margin: 9px 0;
+
+}
+
+.local-content p {
+
+    color: var(--text-light);
+
+    font-size: 12px;
+
+    line-height: 2.1;
+
+}
+
+.local-topics {
+
+    margin-top: 55px;
+
+    padding: 30px;
+
+    background: white;
+
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+
+}
+
+.local-topics h3 {
+
+    color: var(--primary);
+
+    margin-bottom: 22px;
+
+    font-size: 19px;
+
+}
+
+.topic-list {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+}
+
+.topic-list span {
+
+    background: var(--surface-soft);
+
+    color: var(--primary);
+
+    border: 1px solid var(--border);
+
+    padding: 9px 17px;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+
+    transition: var(--transition);
+
+}
+
+.topic-list span:hover {
+
+    background: var(--primary);
+
+    color: white;
+
+}
+
+
+/* =====================================================
+   16. NOTABLE PEOPLE
+   ===================================================== */
+
+.notables-intro {
+
+    display: grid;
+
+    grid-template-columns: 0.9fr 1.1fr;
+
+    align-items: center;
+
+    gap: 45px;
+
+    margin-bottom: 50px;
+
+}
+
+.notables-image {
+
+    min-height: 320px;
+
+    border-radius: var(--radius-lg);
+
+    background: url("images/nahavand-notables.jpg")
+        center / cover;
+
+}
+
+.notables-text h3 {
+
+    color: var(--primary);
+
+    font-size: 23px;
+
+    margin-bottom: 18px;
+
+}
+
+.notables-text p {
+
+    color: var(--text-light);
+
+    font-size: 14px;
+
+    margin-bottom: 15px;
+
+}
+
+.notables-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+
+}
+
+.notable-card {
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: var(--radius-md);
+
+    text-align: center;
+
+    border: 1px solid var(--border);
+
+}
+
+.notable-placeholder {
+
+    width: 55px;
+    height: 55px;
+
+    display: grid;
+
+    place-items: center;
+
+    margin: 0 auto 15px;
+
+    border-radius: 50%;
+
+    background: var(--primary);
+
+    color: white;
+
+    font-size: 21px;
+
+}
+
+.notable-card h3 {
+
+    font-size: 15px;
+
+    color: var(--primary);
+
+}
+
+.notable-card p {
+
+    font-size: 11px;
+
+    color: var(--text-light);
+
+    margin-top: 10px;
+
+}
+
+.notables-more {
+
+    margin-top: 30px;
+
+    padding: 25px;
+
+    background: var(--surface-soft);
+
+    border-radius: var(--radius-md);
+
+    color: var(--text-light);
+
+    font-size: 13px;
+
+}
+
+
+/* =====================================================
+   17. MORE ABOUT NAHAVAND
+   ===================================================== */
+
+.more-about-section {
+
+    background: var(--surface);
+
+}
+
+.feature-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 22px;
+
+}
+
+.feature-card {
+
+    background: var(--background);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    padding: 30px;
+
+    transition: var(--transition);
+
+}
+
+.feature-card:hover {
+
+    background: var(--primary);
+
+    transform: translateY(-5px);
+
+}
+
+.feature-icon {
+
+    width: 50px;
+    height: 50px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 13px;
+
+    background: rgba(196, 154, 80, 0.15);
+
+    color: var(--secondary);
+
+    font-size: 24px;
+
+    margin-bottom: 20px;
+
+}
+
+.feature-card h3 {
+
+    font-size: 16px;
+
+    color: var(--primary);
+
+    margin-bottom: 12px;
+
+}
+
+.feature-card p {
+
+    color: var(--text-light);
+
+    font-size: 12px;
+
+}
+
+.feature-card:hover h3,
+.feature-card:hover p {
+
+    color: white;
+
+}
+
+.statistics-note {
+
+    margin-top: 35px;
+
+    padding: 30px;
+
+    background: var(--surface-soft);
+
+    border-radius: var(--radius-lg);
+
+}
+
+.statistics-note h3 {
+
+    color: var(--primary);
+
+    margin-bottom: 10px;
+
+}
+
+.statistics-note p {
+
+    color: var(--text-light);
+
+    font-size: 13px;
+
+}
+
+
+/* =====================================================
+   18. TIMELINE
+   ===================================================== */
+
+.timeline-section {
+
+    background: #f0f2ed;
+
+}
+
+.timeline {
+
+    position: relative;
+
+    max-width: 850px;
+
+    margin: auto;
+
+}
+
+.timeline::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+
+    right: 16px;
+
+    width: 2px;
+
+    background: var(--secondary);
+
+}
+
+.timeline-item {
+
+    position: relative;
+
+    padding-right: 60px;
+
+    margin-bottom: 35px;
+
+}
+
+.timeline-dot {
+
+    position: absolute;
+
+    right: 7px;
+
+    top: 12px;
+
+    width: 20px;
+    height: 20px;
+
+    background: var(--secondary);
+
+    border: 5px solid white;
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 0 2px var(--secondary);
+
+}
+
+.timeline-content {
+
+    background: white;
+
+    border-radius: var(--radius-md);
+
+    padding: 25px;
+
+    box-shadow: var(--shadow-sm);
+
+}
+
+.timeline-period {
+
+    color: var(--secondary);
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+}
+
+.timeline-content h3 {
+
+    color: var(--primary);
+
+    font-size: 18px;
+
+    margin: 10px 0;
+
+}
+
+.timeline-content p {
+
+    color: var(--text-light);
+
+    font-size: 13px;
+
+    line-height: 2.2;
+
+}
+
+
+/* =====================================================
+   19. TRAVEL GUIDE
+   ===================================================== */
+
+.guide-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 22px;
+
+}
+
+.guide-card {
+
+    padding: 30px;
+
+    border-radius: var(--radius-lg);
+
+    background: white;
+
+    border: 1px solid var(--border);
+
+    box-shadow: var(--shadow-sm);
+
+    transition: var(--transition);
+
+}
+
+.guide-card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: var(--shadow-md);
+
+}
+
+.guide-icon {
+
+    width: 55px;
+    height: 55px;
+
+    display: grid;
+
+    place-items: center;
+
+    background: rgba(196, 154, 80, 0.15);
+
+    color: var(--secondary);
+
+    border-radius: 15px;
+
+    font-size: 25px;
+
+    margin-bottom: 20px;
+
+}
+
+.guide-card h3 {
+
+    color: var(--primary);
+
+    font-size: 16px;
+
+    margin-bottom: 12px;
+
+}
+
+.guide-card p {
+
+    color: var(--text-light);
+
+    font-size: 12px;
+
+    line-height: 2.2;
+
+}
+
+
+/* =====================================================
+   20. GALLERY
+   ===================================================== */
+
+.gallery-section {
+
+    background: var(--primary);
+
+}
+
+.gallery-section .section-heading h2 {
+
+    color: white;
+
+}
+
+.gallery-section .section-heading p {
+
+    color: rgba(255, 255, 255, 0.7);
+
+}
+
+.gallery-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    grid-auto-rows: 230px;
+
+    gap: 18px;
+
+}
+
+.gallery-item {
+
+    position: relative;
+
+    border-radius: var(--radius-md);
+
+    overflow: hidden;
+
+    background-color: #426452;
+
+    background-size: cover;
+
+    background-position: center;
+
+    cursor: zoom-in;
+
+    transition: var(--transition);
+
+}
+
+.gallery-item::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.65),
+        transparent 60%
+    );
+
+}
+
+.gallery-item:hover {
+
+    transform: scale(1.025);
+
+}
+
+.gallery-item span {
+
+    position: absolute;
+
+    bottom: 20px;
+
+    right: 20px;
+
+    z-index: 2;
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+}
+
+.gallery-hero {
+
+    background-image: url("images/nahavand-landscape.jpg");
+
+}
+
+.gallery-sarab {
+
+    background-image: url("images/sarab-giyan.jpg");
+
+}
+
+.gallery-mountain {
+
+    background-image: url("images/green-mountain.jpg");
+
+}
+
+.gallery-village {
+
+    background-image: url("images/farsaban-village.jpg");
+
+}
+
+.gallery-history {
+
+    background-image: url("images/haj-agha-torab-bath.jpg");
+
+}
+
+.gallery-local {
+
+    background-image: url("images/nahavand-handicrafts.jpg");
+
+}
+
+.gallery-note {
+
+    color: rgba(255, 255, 255, 0.7);
+
+    font-size: 11px;
+
+    text-align: center;
+
+    margin-top: 25px;
+
+}
+
+
+/* =====================================================
+   21. SOURCES
+   ===================================================== */
+
+.sources-content {
+
+    max-width: 850px;
+
+    margin: auto;
+
+    background: white;
+
+    border-radius: var(--radius-lg);
+
+    padding: 35px;
+
+    box-shadow: var(--shadow-sm);
+
+}
+
+.sources-content p {
+
+    color: var(--text-light);
+
+    font-size: 13px;
+
+    margin-bottom: 15px;
+
+}
+
+.sources-content li {
+
+    color: var(--text);
+
+    font-size: 13px;
+
+    margin-bottom: 12px;
+
+}
+
+
+/* =====================================================
+   22. PARTICIPATION
+   ===================================================== */
+
+.participation-section {
+
+    background: #f0f2ed;
+
+}
+
+.participation-wrapper {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 50px;
+
+    align-items: center;
+
+}
+
+.participation-info h2 {
+
+    font-size: 30px;
+
+    color: var(--primary);
+
+    margin-bottom: 20px;
+
+}
+
+.participation-info > p {
+
+    color: var(--text-light);
+
+    font-size: 14px;
+
+    margin-bottom: 30px;
+
+}
+
+.participation-benefits {
+
+    display: grid;
+
+    gap: 15px;
+
+    color: var(--primary);
+
+    font-size: 13px;
+
+}
+
+.participation-benefits div {
+
+    padding: 10px 15px;
+
+    background: white;
+
+    border-radius: 8px;
+
+}
+
+
+/* FORM */
+
+.participation-form-wrapper {
+
+    background: white;
+
+    padding: 35px;
+
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-md);
+
+}
+
+.form-group {
+
+    margin-bottom: 20px;
+
+}
+
+.form-group label {
+
+    display: block;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    color: var(--primary);
+
+    margin-bottom: 8px;
+
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+
+    width: 100%;
+
+    padding: 13px 15px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+    background: var(--background);
+
+    color: var(--text);
+
+    font-size: 13px;
+
+    outline: none;
+
+    transition: var(--transition);
+
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+
+    border-color: var(--secondary);
+
+    box-shadow: 0 0 0 3px rgba(196, 154, 80, 0.12);
+
+}
+
+.form-group textarea {
+
+    resize: vertical;
+
+    min-height: 120px;
+
+}
+
+.form-submit {
+
+    width: 100%;
+
+    border: none;
+
+}
+
+.form-disclaimer {
+
+    font-size: 10px;
+
+    color: var(--text-light);
+
+    margin-top: 15px;
+
+}
+
+
+/* =====================================================
+   23. ABOUT
+   ===================================================== */
+
+.about-section {
+
+    background: white;
+
+}
+
+.about-content {
+
+    max-width: 850px;
+
+    margin: auto;
+
+}
+
+.about-content p {
+
+    color: var(--text-light);
+
+    font-size: 14px;
+
+    margin-bottom: 18px;
+
+    text-align: justify;
+
+}
+
+.editor-note {
+
+    max-width: 900px;
+
+    margin: 60px auto 0;
+
+    padding: 40px;
+
+    background: var(--surface-soft);
+
+    border-radius: var(--radius-lg);
+
+    border-right: 4px solid var(--secondary);
+
+}
+
+.editor-note blockquote {
+
+    color: var(--text);
+
+    font-size: 14px;
+
+    line-height: 2.7;
+
+    margin-top: 15px;
+
+    white-space: pre-line;
+
+}
+
+
+/* =====================================================
+   24. FOOTER
+   ===================================================== */
+
+.site-footer {
+
+    background: var(--primary-dark);
+
+    color: white;
+
+    padding: 75px 0 0;
+
+}
+
+.footer-grid {
+
+    display: grid;
+
+    grid-template-columns: 1.3fr 1fr 1fr 1fr;
+
+    gap: 40px;
+
+    padding-bottom: 50px;
+
+}
+
+.footer-brand .brand-text strong {
+
+    color: white;
+
+}
+
+.footer-brand .brand-text span {
+
+    color: rgba(255, 255, 255, 0.6);
+
+}
+
+.footer-about p {
+
+    color: rgba(255, 255, 255, 0.65);
+
+    font-size: 12px;
+
+    margin-top: 20px;
+
+}
+
+.footer-links {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 13px;
+
+}
+
+.footer-links h3 {
+
+    color: var(--secondary-light);
+
+    font-size: 15px;
+
+    margin-bottom: 10px;
+
+}
+
+.footer-links a {
+
+    color: rgba(255, 255, 255, 0.7);
+
+    font-size: 12px;
+
+    transition: var(--transition);
+
+}
+
+.footer-links a:hover {
+
+    color: var(--secondary-light);
+
+    padding-right: 5px;
+
+}
+
+.footer-bottom {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 22px 0;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+    color: rgba(255, 255, 255, 0.55);
+
+    font-size: 11px;
+
+}
+
+.footer-bottom a {
+
+    color: var(--secondary-light);
+
+}
+
+
+/* =====================================================
+   25. SEARCH PANEL
+   ===================================================== */
+
+.site-search-panel {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 3000;
+
+    background: rgba(0, 0, 0, 0.65);
+
+    display: none;
+
+    justify-content: center;
+
+    align-items: flex-start;
+
+    padding: 120px 20px 30px;
+
+}
+
+.site-search-panel.active {
+
+    display: flex;
+
+}
+
+.search-inner {
+
+    width: min(650px, 100%);
+
+    padding: 30px;
+
+    background: white;
+
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-lg);
+
+}
+
+.search-inner label {
+
+    display: block;
+
+    color: var(--primary);
+
+    font-weight: bold;
+
+    margin-bottom: 15px;
+
+}
+
+.search-controls {
+
+    display: flex;
+
+    gap: 10px;
+
+}
+
+.search-controls input {
+
+    flex: 1;
+
+    min-width: 0;
+
+    border: 1px solid var(--border);
+
+    padding: 14px;
+
+    border-radius: 8px;
+
+    outline: none;
+
+}
+
+.search-controls button {
+
+    width: 45px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: var(--primary);
+
+    color: white;
+
     font-size: 20px;
+
 }
+
+.search-results {
+
+    margin-top: 20px;
+
+    display: grid;
+
+    gap: 8px;
+
+    max-height: 350px;
+
+    overflow-y: auto;
+
+    color: var(--text-light);
+
+    font-size: 13px;
+
+}
+
+.search-result {
+
+    width: 100%;
+
+    border: none;
+
+    background: var(--surface-soft);
+
+    text-align: right;
+
+    padding: 12px;
+
+    border-radius: 8px;
+
+    color: var(--primary);
+
+    transition: var(--transition);
+
+}
+
+.search-result:hover {
+
+    background: var(--primary);
+
+    color: white;
+
+}
+
+
+/* =====================================================
+   26. GALLERY LIGHTBOX
+   ===================================================== */
+
+.gallery-lightbox {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 4000;
+
+    background: rgba(0, 0, 0, 0.95);
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 40px 90px;
+
+}
+
+.gallery-lightbox.active {
+
+    display: flex;
+
+}
+
+.lightbox-content {
+
+    max-width: 1000px;
+
+    width: 100%;
+
+    text-align: center;
+
+}
+
+.lightbox-content img {
+
+    max-width: 100%;
+
+    max-height: 75vh;
+
+    margin: auto;
+
+    object-fit: contain;
+
+    border-radius: 10px;
+
+}
+
+.lightbox-content figcaption {
+
+    color: white;
+
+    margin-top: 20px;
+
+    font-size: 14px;
+
+}
+
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+
+    position: absolute;
+
+    border: none;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    color: white;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    font-size: 30px;
+
+    transition: var(--transition);
+
+}
+
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover {
+
+    background: var(--secondary);
+
+}
+
+.lightbox-close {
+
+    top: 30px;
+
+    right: 30px;
+
+}
+
+.lightbox-prev {
+
+    left: 25px;
+
+    top: 50%;
+
+}
+
+.lightbox-next {
+
+    right: 25px;
+
+    top: 50%;
+
+}
+
+
+/* =====================================================
+   27. PLACE MODAL
+   ===================================================== */
+
+.place-modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 3500;
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.7);
+
+}
+
+.place-modal.active {
+
+    display: flex;
+
+}
+
+.place-modal-content {
+
+    position: relative;
+
+    background: white;
+
+    width: min(700px, 100%);
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-lg);
+
+}
+
+.place-modal-image {
+
+    height: 300px;
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-color: var(--surface-soft);
+
+}
+
+.place-modal-body {
+
+    padding: 30px;
+
+}
+
+.place-modal-tag {
+
+    display: inline-block;
+
+    background: var(--secondary);
+
+    color: white;
+
+    padding: 5px 12px;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+
+}
+
+.place-modal-body h2 {
+
+    color: var(--primary);
+
+    margin: 15px 0;
+
+}
+
+.place-modal-body p {
+
+    color: var(--text-light);
+
+    font-size: 14px;
+
+    line-height: 2.3;
+
+}
+
+.place-modal-close {
+
+    position: absolute;
+
+    top: 15px;
+
+    left: 15px;
+
+    z-index: 2;
+
+    border: none;
+
+    background: white;
+
+    color: var(--primary);
+
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+
+    font-size: 24px;
+
+}
+
+
+/* =====================================================
+   28. BACK TO TOP
+   ===================================================== */
+
+.back-to-top {
+
+    position: fixed;
+
+    bottom: 25px;
+
+    left: 25px;
+
+    z-index: 900;
+
+    width: 45px;
+    height: 45px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: var(--secondary);
+
+    color: white;
+
+    font-size: 23px;
+
+    box-shadow: var(--shadow-md);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(15px);
+
+    transition: var(--transition);
+
+}
+
+.back-to-top.visible {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateY(0);
+
+}
+
+.back-to-top:hover {
+
+    background: var(--primary);
+
+}
+
+
+/* =====================================================
+   29. NOTIFICATIONS
+   ===================================================== */
+
+.site-notification {
+
+    position: fixed;
+
+    bottom: 25px;
+
+    right: 25px;
+
+    z-index: 5000;
+
+    max-width: min(420px, calc(100% - 50px));
+
+    background: var(--primary);
+
+    color: white;
+
+    padding: 16px 22px;
+
+    border-radius: 10px;
+
+    box-shadow: var(--shadow-lg);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(15px);
+
+    transition: var(--transition);
+
+    font-size: 12px;
+
+}
+
+.site-notification.show {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateY(0);
+
+}
+
+.site-notification[data-type="error"] {
+
+    background: var(--danger);
+
+}
+
+.site-notification[data-type="info"] {
+
+    background: #365e78;
+
+}
+
+
+/* =====================================================
+   30. REVEAL ANIMATIONS
+   ===================================================== */
+
+.reveal {
+
+    opacity: 0;
+
+    transform: translateY(25px);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+
+}
+
+.reveal.is-visible {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+}
+
+.is-visible {
+
+    opacity: 1;
+
+}
+
+.search-highlight {
+
+    outline: 3px solid var(--secondary);
+
+    outline-offset: 5px;
+
+    transition: outline 0.3s ease;
+
+}
+
+
+/* =====================================================
+   31. INTERACTION STATES
+   ===================================================== */
+
+[hidden] {
+
+    display: none !important;
+
+}
+
+.timeline-item.expanded .timeline-content {
+
+    border-right: 4px solid var(--secondary);
+
+}
+
+.keyboard-navigation *:focus-visible {
+
+    outline: 3px solid var(--secondary);
+
+    outline-offset: 4px;
+
+}
+
+
+/* =====================================================
+   32. PRINT
+   ===================================================== */
+
+@media print {
+
+    .site-header,
+    .site-footer,
+    .back-to-top,
+    .header-search,
+    .menu-toggle,
+    .hero-actions,
+    .participation-form-wrapper {
+
+        display: none !important;
+
+    }
+
+    body {
+
+        background: white;
+
+        color: black;
+
+    }
+
+    .section-padding {
+
+        padding: 25px 0;
+
+    }
+
+}
+
+
+/* =====================================================
+   33. TABLET RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 1000px) {
+
+    .container {
+
+        width: calc(100% - 35px);
+
+    }
+
+    .main-nav {
+
+        gap: 17px;
+
+    }
+
+    .main-nav a {
+
+        font-size: 11px;
+
+    }
+
+    .place-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .local-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .footer-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .category-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+}
+
+
+/* =====================================================
+   34. MOBILE NAVIGATION
+   ===================================================== */
+
+@media (max-width: 760px) {
+
+    .header-container {
+
+        min-height: 72px;
+
+    }
+
+    .menu-toggle {
+
+        display: block;
+
+        order: 3;
+
+    }
+
+    .header-search {
+
+        margin-right: auto;
+
+    }
+
+    .main-nav {
+
+        position: absolute;
+
+        top: 72px;
+
+        right: 0;
+        left: 0;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 0;
+
+        background: white;
+
+        padding: 10px 25px 20px;
+
+        box-shadow: var(--shadow-md);
+
+        opacity: 0;
+
+        visibility: hidden;
+
+        transform: translateY(-10px);
+
+        transition: var(--transition);
+
+    }
+
+    .main-nav.active {
+
+        opacity: 1;
+
+        visibility: visible;
+
+        transform: translateY(0);
+
+    }
+
+    .main-nav a {
+
+        padding: 13px 0;
+
+        border-bottom: 1px solid var(--border);
+
+        font-size: 13px;
+
+    }
+
+    .main-nav a::after {
+
+        display: none;
+
+    }
+
+    .hero {
+
+        margin-top: 72px;
+
+        min-height: 650px;
+
+        background-position: center;
+
+    }
+
+    .hero-content {
+
+        padding-top: 25px;
+
+    }
+
+    .hero h1 {
+
+        font-size: 37px;
+
+    }
+
+    .hero-content > p {
+
+        font-size: 13px;
+
+    }
+
+    .hero-bottom-text {
+
+        margin-top: 50px;
+
+    }
+
+    .section-padding {
+
+        padding: 75px 0;
+
+    }
+
+    .intro-content,
+    .bam-content,
+    .notables-intro,
+    .participation-wrapper {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .intro-image {
+
+        min-height: 280px;
+
+    }
+
+    .bam-image {
+
+        min-height: 270px;
+
+    }
+
+    .feature-grid,
+    .guide-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .gallery-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+        grid-auto-rows: 190px;
+
+    }
+
+}
+
+
+/* =====================================================
+   35. SMALL MOBILE
+   ===================================================== */
+
+@media (max-width: 540px) {
+
+    .container {
+
+        width: calc(100% - 28px);
+
+    }
+
+    .brand-logo {
+
+        width: 39px;
+        height: 39px;
+
+        font-size: 21px;
+
+    }
+
+    .brand-text strong {
+
+        font-size: 14px;
+
+    }
+
+    .brand-text span {
+
+        font-size: 9px;
+
+    }
+
+    .hero {
+
+        min-height: 600px;
+
+    }
+
+    .hero h1 {
+
+        font-size: 31px;
+
+    }
+
+    .hero-eyebrow {
+
+        font-size: 11px;
+
+    }
+
+    .hero-actions {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+    .hero-actions .btn {
+
+        width: 100%;
+
+    }
+
+    .category-grid,
+    .place-grid,
+    .local-grid,
+    .notables-grid,
+    .feature-grid,
+    .guide-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .category-card {
+
+        min-height: 220px;
+
+    }
+
+    .place-image {
+
+        height: 230px;
+
+    }
+
+    .gallery-grid {
+
+        grid-template-columns: 1fr;
+
+        grid-auto-rows: 220px;
+
+    }
+
+    .participation-form-wrapper {
+
+        padding: 22px;
+
+    }
+
+    .editor-note {
+
+        padding: 25px;
+
+    }
+
+    .footer-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+
+    }
+
+    .footer-bottom {
+
+        flex-direction: column;
+
+        text-align: center;
+
+    }
+
+    .gallery-lightbox {
+
+        padding: 70px 15px;
+
+    }
+
+    .lightbox-prev {
+
+        left: 8px;
+
+    }
+
+    .lightbox-next {
+
+        right: 8px;
+
+    }
+
+    .lightbox-close {
+
+        top: 15px;
+
+        right: 15px;
+
+    }
+
+    .place-modal-image {
+
+        height: 220px;
+
+    }
+
+    .timeline-item {
+
+        padding-right: 45px;
+
+    }
+
+    .timeline-content {
+
+        padding: 20px;
+
+    }
+
+}
+
+
+/* =====================================================
+   36. REDUCED MOTION
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        scroll-behavior: auto !important;
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+
+    }
+
+}
+
+
+/* =====================================================
+   END OF STYLESHEET
+   ===================================================== */
