@@ -13,49 +13,35 @@
 </head>
 <body>
 
-  <section class="entry-gate portal-home" id="entryGate" aria-label="صفحه خانه و انتخاب مسیر">
-    <div class="portal-shell">
-      <header class="portal-header"><div class="portal-brand">خانه<span>.</span></div><div class="portal-clock"><div><small>امروز</small><strong id="portalDate">در حال بارگذاری…</strong></div><i></i><div><small>ساعت محلی شما</small><strong id="portalTime" dir="ltr">--:--:--</strong></div></div></header>
-      <section class="portal-welcome"><span class="portal-kicker">فضای شخصی و پروژه‌ها</span><h1>به فضای من خوش آمدید</h1><p>از اینجا می‌توانی مسیر موردنظرت را انتخاب کنی و وارد هر پروژه شوی.</p></section>
-      <div class="portal-layout">
-        <aside class="portal-profile"><div class="profile-heading"><img class="profile-avatar" src="profile-eagle.jpeg" alt="تصویر پروفایل عقاب"><div><span class="portal-kicker">درباره من</span><h2>حسین</h2></div></div><p>این فضای شخصی مجموعه‌ای از علایق، آموخته‌ها، تجربه‌ها و پروژه‌های من است؛ از موضوعات مذهبی و تاریخی تا فناوری، کامپیوتر، فرهنگ و گردشگری. اینجا به یک موضوع محدود نیستم؛ این فضا بازتابی از مسیر یادگیری، علایق و فعالیت‌های من است.</p><div class="profile-line"></div><a class="profile-email" href="mailto:hosseinrafigh@gmail.com">✉ hosseinrafigh@gmail.com</a></aside>
-        <section class="portal-projects"><div class="portal-section-head"><div><span class="portal-kicker">انتخاب مسیر</span><h2>پروژه‌ها</h2><p>برای ورود، روی کارت پروژه کلیک کن.</p></div><span class="project-total" id="portalProjectTotal">۰۱ پروژه</span></div><div class="portal-project-tools"><input id="projectSearch" type="search" placeholder="جست‌وجوی پروژه‌ها…" aria-label="جست‌وجوی پروژه‌ها"><select id="projectCategory" aria-label="دسته‌بندی پروژه‌ها"><option value="all">همه دسته‌ها</option><option value="tourism">گردشگری</option><option value="personal">شخصی</option><option value="technology">فناوری</option><option value="other">سایر</option></select><button id="homeAddProject" type="button" hidden>＋ افزودن پروژه</button><button id="editProfileHome" type="button" hidden>✎ ویرایش پروفایل</button><button id="editHomePage" type="button" hidden>✎ ویرایش همه بخش‌ها</button><button id="restoreNahavandCard" type="button" hidden>بازگردانی کارت نهاوند</button></div><div id="homeProjectCards">
-          <button class="portal-project-card" id="visitorEnter" type="button"><span class="portal-project-art">ن</span><span class="portal-project-copy"><small>پروژه گردشگری</small><strong>نهاوند توریسم</strong><em>معرفی جاذبه‌ها، طبیعت، تاریخ، مشاهیر و فرهنگ نهاوند</em><b>ورود به پروژه <span>←</span></b></span><span class="portal-project-arrow">↙</span></button></div>
-          <div class="portal-empty-hint">پروژه‌های بعدی هم می‌توانند در همین صفحه و کنار این کارت قرار بگیرند.</div>
-        </section>
+  <section class="entry-gate" id="entryGate" aria-label="انتخاب نوع ورود">
+    <div class="entry-panel">
+      <div class="entry-mark">نهاوند<span>.</span></div>
+      <span class="entry-eyebrow">راهنمای گردشگری و شناخت نهاوند</span>
+      <h1>به نهاوند توریسم خوش آمدید</h1>
+      <p>برای ادامه، مسیر موردنظر خود را انتخاب کنید.</p>
+      <div class="entry-options">
+        <button class="entry-option visitor-option" id="visitorEnter" type="button"><span class="entry-icon">⌖</span><strong>ورود کاربر عادی</strong><small>بازدید از جاذبه‌ها، مشاهیر و دیدنی‌های نهاوند</small><b>مشاهده وب‌سایت ←</b></button>
+        <button class="entry-option manager-option" id="managerEnter" type="button"><span class="entry-icon">⚙</span><strong>ورود مدیر</strong><small>مدیریت و ویرایش محتوای وب‌سایت</small><b>ورود به پنل مدیریت ←</b></button>
       </div>
-      <footer class="portal-footer"><span>صفحه آغازین · انتخاب مسیر</span><button id="managerEnter" type="button" aria-pressed="false">⚙ ورود مدیر <span class="manager-state-dot" aria-hidden="true"></span></button><span>ساخته‌شده با علاقه به ساختن و یادگرفتن</span></footer>
+      <small class="entry-foot">نهاوند؛ جایی میان طبیعت و تاریخ</small>
     </div>
   </section>
   <section class="demo-admin" id="demoAdmin" hidden>
     <div class="demo-admin-head"><div><span>NAHAVAND TOURISM</span><h2>پنل مدیریت سایت</h2><p>مدیریت محتوای نمایشی وب‌سایت</p></div><button id="adminExit" type="button">بازگشت به سایت ↩</button></div>
-    <section class="project-home" id="projectHome">
-      <div class="project-home-top"><div><span class="eyebrow dark">مرکز فرماندهی پروژه‌ها</span><h2>خانه</h2><p>همه پروژه‌هایت را از یک نقطه ببین و مدیریت کن.</p></div><div class="home-mark">خانه<span>.</span></div></div>
-      <div class="project-grid" id="projectGrid">
-        <article class="project-tile nahavand-project"><div class="project-tile-icon">⌂</div><span class="project-status">آماده مدیریت</span><h3>نهاوند توریسم</h3><p>راهنمای گردشگری، جاذبه‌ها، مشاهیر، فرهنگ و زندگی محلی نهاوند.</p><div class="project-tile-foot"><small>پروژه گردشگری</small><button type="button" id="openNahavandProject">ورود به پروژه ←</button></div></article>
-      </div>
-      <button class="add-project-button" type="button" id="addProjectButton">＋ افزودن پروژه جدید</button>
-      <p class="home-note">خانه، فضای مرکزی مدیریت است؛ هر پروژه در کارت جداگانه خودش نمایش داده می‌شود.</p>
-    </section>
-    <div id="projectWorkspace" hidden>
-    <button class="back-home-button" type="button" id="backProjectHome">← بازگشت به خانه</button>
     <div class="demo-admin-stats"><div><b id="adminTotal">۰</b><span>کل مطالب</span></div><div><b id="adminAdded">۰</b><span>مطالب افزوده‌شده</span></div><div><b>مدیر</b><span>دسترسی فعلی</span></div></div>
     <div class="full-control-intro"><div><strong>مدیریت کامل ظاهر و محتوای سایت</strong><p>متن‌ها، عکس‌ها، لینک‌ها، رنگ‌ها و نمایش بخش‌ها را مستقیماً از خود سایت تغییر بده.</p></div><button id="launchVisualEditor" type="button">✎ شروع ویرایش کل سایت</button></div>
     <div class="full-control-grid"><button type="button" id="editSiteTitle">عنوان و معرفی سایت</button><button type="button" id="editTheme">رنگ‌بندی و ظاهر</button><button type="button" id="manageSections">نمایش / مخفی‌کردن بخش‌ها</button><button type="button" id="exportSiteBackup">خروجی پشتیبان تغییرات</button><button type="button" id="resetSiteEdits">بازگردانی تغییرات</button></div>
     <div id="visualEditorHelp" class="visual-editor-help" hidden>حالت ویرایش فعال است: روی هر نوشته، عکس، دکمه یا بخش سایت کلیک کن تا تنظیماتش باز شود. برای پایان، دکمه «پایان ویرایش» را بزن.</div>
     <div class="demo-admin-content"><div class="admin-toolbar"><div><h3>مدیریت مطالب</h3><p>می‌توانی عنوان، توضیحات و دسته‌بندی را تغییر بدهی یا مطلب تازه اضافه کنی.</p></div><button id="addContent" type="button">＋ افزودن مطلب جدید</button></div><div class="admin-list" id="adminList"></div></div>
-    <div class="project-upload-panel"><div><strong>فایل‌های پروژه نهاوند</strong><p>عکس‌ها و اسناد را از دستگاه انتخاب کن تا در این مرورگر به پروژه اضافه شوند.</p></div><label class="upload-project-file">＋ انتخاب و بارگذاری فایل<input id="projectFileUpload" type="file" accept="image/*,.pdf,.doc,.docx,.txt" multiple></label><div id="projectUploadList" class="project-upload-list"></div></div>
     <p class="demo-note">نسخه نمایشی: تغییرات در همین مرورگر ذخیره می‌شوند و به‌صورت خودکار روی GitHub یا دستگاه‌های دیگر منتشر نمی‌شوند.</p>
-    </div>
   </section>
   <div class="demo-login" id="demoLogin" hidden><form id="demoLoginForm"><button class="login-close" id="loginClose" type="button" aria-label="بستن">×</button><span class="entry-eyebrow">دسترسی مدیر</span><h2>ورود به پنل مدیریت</h2><p>رمز عبور مدیر را وارد کنید.</p><input id="demoPassword" type="password" placeholder="رمز عبور" autocomplete="off" required><small id="loginError" role="alert"></small><button type="submit">ورود به پنل</button></form></div>
 
-  <a class="global-home-float" id="globalHomeFloat" href="#portal-home" aria-label="بازگشت به صفحه اصلی">⌂ <span>خانه</span></a>
-  <header class="topbar" hidden>
-    <a class="brand" href="#portal-home" id="globalHomeLink" aria-label="بازگشت به صفحه خانه سایت">خانه<span>.</span></a>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="صفحه اصلی نهاوند">نهاوند<span>.</span></a>
     <button class="menu-toggle" id="menuToggle" type="button" aria-label="باز کردن منو" aria-expanded="false">☰</button>
     <nav class="main-nav" id="mainNav" aria-label="منوی اصلی">
-      <a href="#portal-home" class="global-home-link">خانه</a>
+      <a href="#home">خانه</a>
       <a href="#attractions">جاذبه‌ها</a>
       <a href="#travel">راهنمای سفر</a>
       <a href="#gallery">گالری</a>
@@ -64,7 +50,7 @@
     <a class="header-cta" href="#attractions">کشف نهاوند</a>
   </header>
 
-  <main hidden>
+  <main>
     <section class="hero" id="home">
       <div class="hero-shade"></div>
       <div class="hero-content">
@@ -87,7 +73,7 @@
 
     <section class="stats-strip" aria-label="چند داده درباره نهاوند">
       <div class="stat"><strong>۸</strong><span>دسته محتوایی اصلی</span></div>
-      <div class="stat"><strong>۶۳</strong><span>مدخل در فهرست فعلی</span></div>
+      <div class="stat"><strong>۱۰۰+</strong><span>جاذبه در فهرست اولیه</span></div>
       <div class="stat"><strong>۱۳</strong><span>زندگی‌نامه منتخب</span></div>
       <div class="stat"><strong>۱</strong><span>راهنمای یکپارچه سفر</span></div>
     </section>
@@ -104,11 +90,11 @@
 
       <div class="category-grid" id="categoryGrid" aria-label="دسته‌بندی جاذبه‌ها">
         <button class="category-card" type="button" data-category="natural">
-          <span class="category-icon">♧</span><span class="category-count" data-count="natural">۱۴ مکان</span>
+          <span class="category-icon">♧</span><span class="category-count" data-count="natural">۱۰ مکان</span>
           <strong>طبیعت و سراب‌ها</strong><small>چشمه‌ها، غارها و چشم‌اندازهای طبیعی</small><span class="category-arrow">←</span>
         </button>
         <button class="category-card" type="button" data-category="historic">
-          <span class="category-icon">⌂</span><span class="category-count" data-count="historic">۱۱ مکان</span>
+          <span class="category-icon">⌂</span><span class="category-count" data-count="historic">۱۰ مکان</span>
           <strong>بناها و بافت تاریخی</strong><small>حمام، پل، خانه‌ها و فضاهای تاریخی</small><span class="category-arrow">←</span>
         </button>
         <button class="category-card" type="button" data-category="archaeology">
@@ -207,13 +193,12 @@
     </section>
   </main>
 
-  <footer class="site-footer" hidden>
+  <footer class="site-footer">
     <a class="brand footer-brand" href="#home">نهاوند<span>.</span></a>
     <p>راهنمای گردشگری و معرفی شهرستان نهاوند</p>
     <small>اطلاعات مسیر و امکان بازدید ممکن است تغییر کند؛ پیش از سفر بررسی کنید.</small>
   </footer>
 
   <script src="script.js" defer></script>
-  <script src="section-editor.js" defer></script>
 </body>
 </html>
