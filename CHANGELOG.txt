@@ -10,3 +10,21 @@
 - سه مدخل چشمه پنجه‌علی، تالاب وسج و تالاب/آب‌بند رودباری و مدخل بام نهاوند اضافه شد.
 - منابع و توضیحات تصاویر در IMAGE_CREDITS.txt و بخش منابع صفحه ثبت شد.
 - پنل مدیریت، پایگاه داده و میزبانی آنلاین در این نسخه وجود ندارند و طبق تصمیم قبلی برای مرحله بعد باقی مانده‌اند.
+
+
+به‌روزرسانی جدید — ۱۴۰۵/۰۹/۲۴
+- افزودن صفحه «خانه» به‌عنوان مرکز مدیریت پروژه‌ها با کارت اختصاصی نهاوند توریسم.
+- افزودن امکان ایجاد و حذف کارت پروژه‌های بعدی.
+- افزودن بارگذاری فایل از دستگاه برای کارت‌های جاذبه و فایل‌های پروژه در پنل مدیر (ذخیره محلی در مرورگر).
+- حذف مدخل تکراری آرامگاه باباپیره از دسته مذهبی و حفظ برج آرامگاه باباپیره در دسته تاریخی.
+- اصلاح شمارنده دسته‌های تاریخی و مذهبی و اعمال ویرایش عکس ذخیره‌شده پس از بارگذاری مجدد صفحه.
+- بازبینی نام‌ها؛ مواردی که مکان‌های متفاوت‌اند، مانند سراب گیان و تپه باستانی گیان، ادغام نشدند.
+
+2026-12-15 — Personal home portal refresh
+- Replaced the placeholder profile block with a small circular eagle avatar, personal introduction, and mailto contact.
+- Added project search and category filtering to the public home portal.
+- Added a manager-only project creation control on the home portal.
+- Added a visible manager active state and a home shortcut from the Nahavand project.
+- Retired the separate administration dashboard from the visible interface.
+- Kept the existing Nahavand project content and editing code intact.
+- Note: uploads and edits in this static demo remain browser-local; they do not automatically publish to GitHub Pages.
